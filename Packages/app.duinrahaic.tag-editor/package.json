@@ -1,0 +1,13 @@
+{
+  "name": "app.duinrahaic.tag-editor",
+  "displayName": "Tag Editor",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Tag Editor",
+  "vrchatVersion": "2022.1.1",
+  "author": {
+    "name": "Duinrahaic",
+    "email": "duinrahaic@duinrahaic.app",
+    "url": "https://www.duinrahaic.app"
+  }
+}
