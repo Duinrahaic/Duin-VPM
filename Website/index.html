@@ -21,7 +21,7 @@
           <img src="logo.png" alt="{{ listingInfo.Name | html.escape }}" width="634" height="599">
         </a>
       </h1>
-
+      <span class="divider" aria-hidden="true"></span>
       <nav class="socials" aria-label="Links">
         {{~ if listingInfo.InfoLink.Url ~}}
         <a href="{{ listingInfo.InfoLink.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="GitHub" data-tooltip="GitHub">
@@ -34,11 +34,7 @@
       </nav>
     </header>
 
-    <figure class="avatar" aria-hidden="true">
-      <img src="avatar.webp" alt="" width="1013" height="1800" decoding="async">
-    </figure>
-
-    <section class="vcc" aria-label="VRChat Creator Companion">
+    <div class="install">
       <div class="url-field">
         <code class="url-value">{{ listingInfo.Url }}</code>
         <button type="button" class="icon-button" data-copy aria-label="Copy listing URL" title="Copy">
@@ -49,10 +45,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>
         </button>
       </div>
-
       <button type="button" class="button-primary" data-add-to-vcc>Add to VCC</button>
+    </div>
 
-      <h2>Packages</h2>
+    <section class="packages" aria-labelledby="packages-title">
+      <div class="packages-head">
+        <h2 id="packages-title">Packages</h2>
+        <img class="avatar" src="avatar.webp" alt="" width="1013" height="1800" decoding="async" aria-hidden="true">
+      </div>
       <div class="package-list">
         {{~ for package in packages ~}}
         <details class="package">
