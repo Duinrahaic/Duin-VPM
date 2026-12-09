@@ -50,88 +50,83 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>
           </button>
         </nav>
+
+        <section class="packages" aria-labelledby="packages-title">
+          <h2 id="packages-title">Packages</h2>
+          <ul class="package-list">
+            {{~ for package in packages ~}}
+            <li class="package-row">
+              <div class="package-info">
+                <div class="package-title">
+                  <h3>{{ package.DisplayName | html.escape }}</h3>
+                  <span class="version">v{{ package.Version }}</span>
+                </div>
+                {{~ if package.Description ~}}
+                <p class="package-description">{{ package.Description | html.escape }}</p>
+                {{~ end ~}}
+                <code class="package-id">{{ package.Name }}</code>
+              </div>
+              <div class="package-row-actions">
+                <button type="button" class="icon-button" data-open-details aria-label="Details" title="Details">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                </button>
+                <a href="{{ package.ZipUrl | html.escape }}" class="icon-button" download aria-label="Download .zip" title="Download .zip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+                </a>
+              </div>
+              <template class="package-details">
+                <div class="package-meta">
+                  <span class="badge">{{ package.Type }}</span>
+                  <span class="version">v{{ package.Version }}</span>
+                </div>
+                <h3>{{ package.DisplayName | html.escape }}</h3>
+                <code class="package-id">{{ package.Name }}</code>
+                {{~ if package.Description ~}}
+                <p class="package-description">{{ package.Description | html.escape }}</p>
+                {{~ end ~}}
+                <dl class="details-list">
+                  {{~ if package.Author.Name ~}}
+                  <div>
+                    <dt>Author</dt>
+                    <dd>{{ if package.Author.Url }}<a href="{{ package.Author.Url | html.escape }}" target="_blank" rel="noreferrer">{{ package.Author.Name | html.escape }}</a>{{ else }}{{ package.Author.Name | html.escape }}{{ end }}</dd>
+                  </div>
+                  {{~ end ~}}
+                  {{~ if package.Dependencies.size > 0 ~}}
+                  <div>
+                    <dt>Dependencies</dt>
+                    <dd>
+                      <ul class="dependency-list">
+                        {{~ for dependency in package.Dependencies ~}}
+                        <li><code>{{ dependency.Name }}</code><span>{{ dependency.Version }}</span></li>
+                        {{~ end ~}}
+                      </ul>
+                    </dd>
+                  </div>
+                  {{~ end ~}}
+                  {{~ if package.Keywords ~}}{{~ if package.Keywords.size > 0 ~}}
+                  <div>
+                    <dt>Keywords</dt>
+                    <dd class="keywords">
+                      {{~ for keyword in package.Keywords ~}}
+                      <span class="badge">{{ keyword | html.escape }}</span>
+                      {{~ end ~}}
+                    </dd>
+                  </div>
+                  {{~ end ~}}{{~ end ~}}
+                  {{~ if package.License || package.LicenseUrl ~}}
+                  <div>
+                    <dt>License</dt>
+                    <dd>{{ if package.LicenseUrl }}<a href="{{ package.LicenseUrl | html.escape }}" target="_blank" rel="noreferrer">{{ if package.License }}{{ package.License | html.escape }}{{ else }}View license{{ end }}</a>{{ else }}{{ package.License | html.escape }}{{ end }}</dd>
+                  </div>
+                  {{~ end ~}}
+                </dl>
+              </template>
+            </li>
+            {{~ end ~}}
+          </ul>
+        </section>
       </div>
     </div>
-
-    <a href="#packages" class="scroll-cue" aria-label="Scroll to packages">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-    </a>
-  </section>
-
-  <section id="packages" class="packages" aria-labelledby="packages-title">
-    <h2 id="packages-title">Packages</h2>
-    <ul class="package-list">
-      {{~ for package in packages ~}}
-      <li class="package-row">
-        <div class="package-info">
-          <div class="package-title">
-            <h3>{{ package.DisplayName | html.escape }}</h3>
-            <span class="version">v{{ package.Version }}</span>
-          </div>
-          {{~ if package.Description ~}}
-          <p class="package-description">{{ package.Description | html.escape }}</p>
-          {{~ end ~}}
-          <code class="package-id">{{ package.Name }}</code>
-        </div>
-        <div class="package-row-actions">
-          <button type="button" class="button-small" data-add-to-vcc>Add to VCC</button>
-          <button type="button" class="icon-button" data-open-details aria-label="Details" title="Details">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </button>
-          <a href="{{ package.ZipUrl | html.escape }}" class="icon-button" download aria-label="Download .zip" title="Download .zip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-          </a>
-        </div>
-        <template class="package-details">
-          <div class="package-meta">
-            <span class="badge">{{ package.Type }}</span>
-            <span class="version">v{{ package.Version }}</span>
-          </div>
-          <h3>{{ package.DisplayName | html.escape }}</h3>
-          <code class="package-id">{{ package.Name }}</code>
-          {{~ if package.Description ~}}
-          <p class="package-description">{{ package.Description | html.escape }}</p>
-          {{~ end ~}}
-          <dl class="details-list">
-            {{~ if package.Author.Name ~}}
-            <div>
-              <dt>Author</dt>
-              <dd>{{ if package.Author.Url }}<a href="{{ package.Author.Url | html.escape }}" target="_blank" rel="noreferrer">{{ package.Author.Name | html.escape }}</a>{{ else }}{{ package.Author.Name | html.escape }}{{ end }}</dd>
-            </div>
-            {{~ end ~}}
-            {{~ if package.Dependencies.size > 0 ~}}
-            <div>
-              <dt>Dependencies</dt>
-              <dd>
-                <ul class="dependency-list">
-                  {{~ for dependency in package.Dependencies ~}}
-                  <li><code>{{ dependency.Name }}</code><span>{{ dependency.Version }}</span></li>
-                  {{~ end ~}}
-                </ul>
-              </dd>
-            </div>
-            {{~ end ~}}
-            {{~ if package.Keywords ~}}{{~ if package.Keywords.size > 0 ~}}
-            <div>
-              <dt>Keywords</dt>
-              <dd class="keywords">
-                {{~ for keyword in package.Keywords ~}}
-                <span class="badge">{{ keyword | html.escape }}</span>
-                {{~ end ~}}
-              </dd>
-            </div>
-            {{~ end ~}}{{~ end ~}}
-            {{~ if package.License || package.LicenseUrl ~}}
-            <div>
-              <dt>License</dt>
-              <dd>{{ if package.LicenseUrl }}<a href="{{ package.LicenseUrl | html.escape }}" target="_blank" rel="noreferrer">{{ if package.License }}{{ package.License | html.escape }}{{ else }}View license{{ end }}</a>{{ else }}{{ package.License | html.escape }}{{ end }}</dd>
-            </div>
-            {{~ end ~}}
-          </dl>
-        </template>
-      </li>
-      {{~ end ~}}
-    </ul>
   </section>
 
   <dialog id="details-dialog" class="dialog" aria-labelledby="details-title">
