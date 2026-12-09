@@ -21,7 +21,6 @@
           <img src="logo.png" alt="{{ listingInfo.Name | html.escape }}" width="634" height="599">
         </a>
       </h1>
-      <span class="divider" aria-hidden="true"></span>
       <nav class="socials" aria-label="Links">
         {{~ if listingInfo.InfoLink.Url ~}}
         <a href="{{ listingInfo.InfoLink.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="GitHub" data-tooltip="GitHub">
@@ -48,11 +47,9 @@
       <button type="button" class="button-primary" data-add-to-vcc>Add to VCC</button>
     </div>
 
-    <section class="packages" aria-labelledby="packages-title">
-      <div class="packages-head">
-        <h2 id="packages-title">Packages</h2>
-        <img class="avatar" src="avatar.webp" alt="" width="1013" height="1800" decoding="async" aria-hidden="true">
-      </div>
+    <hr class="divider">
+
+    <section class="packages" aria-label="Packages">
       <div class="package-list">
         {{~ for package in packages ~}}
         <details class="package">
