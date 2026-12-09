@@ -6,6 +6,11 @@ env:
   
 on: 
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Website/**'
+      - 'source.json'
   workflow_run:
     workflows: [Build Release]
     types:
