@@ -51,36 +51,31 @@
       <section class="packages" aria-label="Packages">
         <div class="package-list">
           {{~ for package in packages ~}}
-          <details class="package">
-            <summary>
-              {{~ if package.Type == "Avatar" ~}}
-              <span class="type type-avatar" role="img" aria-label="Avatar package" title="Avatar">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-              </span>
-              {{~ else if package.Type == "World" ~}}
-              <span class="type type-world" role="img" aria-label="World package" title="World">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-              </span>
-              {{~ else ~}}
-              <span class="type type-any" role="img" aria-label="Package" title="Package">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>
-              </span>
-              {{~ end ~}}
+          <div class="package">
+            {{~ if package.Type == "Avatar" ~}}
+            <span class="type type-avatar" role="img" aria-label="Avatar package" title="Avatar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            {{~ else if package.Type == "World" ~}}
+            <span class="type type-world" role="img" aria-label="World package" title="World">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            {{~ else ~}}
+            <span class="type type-any" role="img" aria-label="Package" title="Package">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>
+            </span>
+            {{~ end ~}}
+            <p class="package-text">
               <span class="package-name">{{ package.DisplayName | html.escape }}</span>
-              <span class="version">v{{ package.Version }}</span>
-              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="package-panel">
-              {{~ if package.Description ~}}
-              <p class="package-description">{{ package.Description | html.escape }}</p>
+              {{~ if package.Description && package.Description != package.DisplayName ~}}
+              <span class="package-description" title="{{ package.Description | html.escape }}">{{ package.Description | html.escape }}</span>
               {{~ end ~}}
-              <code class="package-id">{{ package.Name }}</code>
-              <a href="{{ package.ZipUrl | html.escape }}" class="button-secondary" download>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-                Download .zip
-              </a>
-            </div>
-          </details>
+            </p>
+            <span class="version">v{{ package.Version }}</span>
+            <a href="{{ package.ZipUrl | html.escape }}" class="icon-button" download aria-label="Download {{ package.DisplayName | html.escape }} v{{ package.Version }}" title="Download .zip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            </a>
+          </div>
           {{~ end ~}}
         </div>
       </section>
