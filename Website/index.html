@@ -14,151 +14,101 @@
 <body data-listing-url="{{ listingInfo.Url | html.escape }}">
   <div class="backdrop" aria-hidden="true"></div>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <figure class="hero-avatar" aria-hidden="true">
-        <img src="avatar.webp" alt="" width="1013" height="1800" decoding="async">
-      </figure>
+  <main class="page">
+    <header class="brand">
+      <h1>
+        <a href="{{ listingInfo.Author.Url | html.escape }}" class="logo-link">
+          <img src="logo.png" alt="{{ listingInfo.Name | html.escape }}" width="634" height="599">
+        </a>
+      </h1>
 
-      <div class="hero-content">
-        <h1>
-          <a href="{{ listingInfo.Author.Url | html.escape }}" class="logo-link">
-            <img src="logo.png" alt="{{ listingInfo.Name | html.escape }}" width="634" height="599">
-          </a>
-        </h1>
+      <nav class="socials" aria-label="Links">
+        {{~ if listingInfo.InfoLink.Url ~}}
+        <a href="{{ listingInfo.InfoLink.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="GitHub" data-tooltip="GitHub">
+          <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        {{~ end ~}}
+        <a href="{{ listingInfo.Author.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="Website" data-tooltip="Website">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </a>
+      </nav>
+    </header>
 
-        <div class="url-field">
-          <code class="url-value">{{ listingInfo.Url }}</code>
-          <button type="button" class="icon-button" data-copy aria-label="Copy listing URL">
-            <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-            <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          </button>
-        </div>
+    <figure class="avatar" aria-hidden="true">
+      <img src="avatar.webp" alt="" width="1013" height="1800" decoding="async">
+    </figure>
 
-        <button type="button" class="button-primary" data-add-to-vcc>Add to VCC</button>
-
-        <nav class="socials" aria-label="Links">
-          {{~ if listingInfo.InfoLink.Url ~}}
-          <a href="{{ listingInfo.InfoLink.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="GitHub" data-tooltip="GitHub">
-            <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          </a>
-          {{~ end ~}}
-          <a href="{{ listingInfo.Author.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="Website" data-tooltip="Website">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          </a>
-          <button type="button" class="social" aria-label="Add manually" data-tooltip="Add manually" data-open-help>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>
-          </button>
-        </nav>
-
-        <section class="packages" aria-labelledby="packages-title">
-          <h2 id="packages-title">Packages</h2>
-          <ul class="package-list">
-            {{~ for package in packages ~}}
-            <li class="package-row">
-              <div class="package-info">
-                <div class="package-title">
-                  <h3>{{ package.DisplayName | html.escape }}</h3>
-                  <span class="version">v{{ package.Version }}</span>
-                </div>
-                {{~ if package.Description ~}}
-                <p class="package-description">{{ package.Description | html.escape }}</p>
-                {{~ end ~}}
-                <code class="package-id">{{ package.Name }}</code>
-              </div>
-              <div class="package-row-actions">
-                <button type="button" class="icon-button" data-open-details aria-label="Details" title="Details">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-                </button>
-                <a href="{{ package.ZipUrl | html.escape }}" class="icon-button" download aria-label="Download .zip" title="Download .zip">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-                </a>
-              </div>
-              <template class="package-details">
-                <div class="package-meta">
-                  <span class="badge">{{ package.Type }}</span>
-                  <span class="version">v{{ package.Version }}</span>
-                </div>
-                <h3>{{ package.DisplayName | html.escape }}</h3>
-                <code class="package-id">{{ package.Name }}</code>
-                {{~ if package.Description ~}}
-                <p class="package-description">{{ package.Description | html.escape }}</p>
-                {{~ end ~}}
-                <dl class="details-list">
-                  {{~ if package.Author.Name ~}}
-                  <div>
-                    <dt>Author</dt>
-                    <dd>{{ if package.Author.Url }}<a href="{{ package.Author.Url | html.escape }}" target="_blank" rel="noreferrer">{{ package.Author.Name | html.escape }}</a>{{ else }}{{ package.Author.Name | html.escape }}{{ end }}</dd>
-                  </div>
-                  {{~ end ~}}
-                  {{~ if package.Dependencies.size > 0 ~}}
-                  <div>
-                    <dt>Dependencies</dt>
-                    <dd>
-                      <ul class="dependency-list">
-                        {{~ for dependency in package.Dependencies ~}}
-                        <li><code>{{ dependency.Name }}</code><span>{{ dependency.Version }}</span></li>
-                        {{~ end ~}}
-                      </ul>
-                    </dd>
-                  </div>
-                  {{~ end ~}}
-                  {{~ if package.Keywords ~}}{{~ if package.Keywords.size > 0 ~}}
-                  <div>
-                    <dt>Keywords</dt>
-                    <dd class="keywords">
-                      {{~ for keyword in package.Keywords ~}}
-                      <span class="badge">{{ keyword | html.escape }}</span>
-                      {{~ end ~}}
-                    </dd>
-                  </div>
-                  {{~ end ~}}{{~ end ~}}
-                  {{~ if package.License || package.LicenseUrl ~}}
-                  <div>
-                    <dt>License</dt>
-                    <dd>{{ if package.LicenseUrl }}<a href="{{ package.LicenseUrl | html.escape }}" target="_blank" rel="noreferrer">{{ if package.License }}{{ package.License | html.escape }}{{ else }}View license{{ end }}</a>{{ else }}{{ package.License | html.escape }}{{ end }}</dd>
-                  </div>
-                  {{~ end ~}}
-                </dl>
-              </template>
-            </li>
-            {{~ end ~}}
-          </ul>
-        </section>
+    <section class="vcc" aria-label="VRChat Creator Companion">
+      <div class="url-field">
+        <code class="url-value">{{ listingInfo.Url }}</code>
+        <button type="button" class="icon-button" data-copy aria-label="Copy listing URL" title="Copy">
+          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </button>
+        <button type="button" class="icon-button" data-open-help aria-label="Add manually" title="Add manually">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>
+        </button>
       </div>
-    </div>
-  </section>
 
-  <dialog id="details-dialog" class="dialog" aria-labelledby="details-title">
-    <button type="button" class="icon-button dialog-close" data-close aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="dialog-content" id="details-content"></div>
-    <div class="dialog-actions">
       <button type="button" class="button-primary" data-add-to-vcc>Add to VCC</button>
-      <a class="button-secondary" id="details-download" download>Download .zip</a>
-    </div>
-  </dialog>
+
+      <div class="packages">
+        <h2>Packages</h2>
+        <div class="package-list">
+          {{~ for package in packages ~}}
+          <details class="package">
+            <summary>
+              {{~ if package.Type == "Avatar" ~}}
+              <span class="type type-avatar" role="img" aria-label="Avatar package" title="Avatar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </span>
+              {{~ else if package.Type == "World" ~}}
+              <span class="type type-world" role="img" aria-label="World package" title="World">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </span>
+              {{~ else ~}}
+              <span class="type type-any" role="img" aria-label="Avatar or world package" title="Avatar or world">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>
+              </span>
+              {{~ end ~}}
+              <span class="package-name">{{ package.DisplayName | html.escape }}</span>
+              <span class="version">v{{ package.Version }}</span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="package-panel">
+              {{~ if package.Description ~}}
+              <p class="package-description">{{ package.Description | html.escape }}</p>
+              {{~ end ~}}
+              <code class="package-id">{{ package.Name }}</code>
+              <a href="{{ package.ZipUrl | html.escape }}" class="button-secondary" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+                Download .zip
+              </a>
+            </div>
+          </details>
+          {{~ end ~}}
+        </div>
+      </div>
+    </section>
+  </main>
 
   <dialog id="help-dialog" class="dialog" aria-labelledby="help-title">
     <button type="button" class="icon-button dialog-close" data-close aria-label="Close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="dialog-content">
-      <h3 id="help-title">Add manually</h3>
-      <ol class="steps">
-        <li>Open the VRChat Creator Companion</li>
-        <li>Settings → Packages → Add Repository</li>
-        <li>Paste the listing URL and click Add</li>
-        <li>Review the repository and click I Understand</li>
-      </ol>
-      <div class="url-field">
-        <code class="url-value">{{ listingInfo.Url }}</code>
-        <button type="button" class="icon-button" data-copy aria-label="Copy listing URL">
-          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        </button>
-      </div>
+    <h3 id="help-title">Add manually</h3>
+    <ol class="steps">
+      <li>Open the VRChat Creator Companion</li>
+      <li>Settings → Packages → Add Repository</li>
+      <li>Paste the listing URL and click Add</li>
+      <li>Review the repository and click I Understand</li>
+    </ol>
+    <div class="url-field">
+      <code class="url-value">{{ listingInfo.Url }}</code>
+      <button type="button" class="icon-button" data-copy aria-label="Copy listing URL" title="Copy">
+        <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </button>
     </div>
   </dialog>
 
