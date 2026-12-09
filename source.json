@@ -1,0 +1,18 @@
+{
+    "name": "Duinrahaic",
+    "id": "app.duinrahaic.vpm",
+    "url": "https://vpm.duinrahaic.app/index.json",
+    "author": {
+        "name": "Duinrahaic",
+        "email": "duinrahaic@duinrahaic.app",
+        "url": "https://www.duinrahaic.app"
+    },
+    "description": "VRChat packages by Duinrahaic",
+    "infoLink": {
+        "url": "https://github.com/Duinrahaic/Duin-VPM",
+        "text": "View on GitHub"
+    },
+    "githubRepos": [
+        "Duinrahaic/Duin-VPM"
+    ]
+}
