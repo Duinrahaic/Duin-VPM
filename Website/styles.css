@@ -123,15 +123,10 @@ svg.fill {
   gap: 0.75rem;
 }
 
-.install .button-primary {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  box-shadow: none;
-}
-
-.listing .package-list {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+.listing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 @media (min-width: 640px) {
@@ -150,9 +145,6 @@ svg.fill {
   .install .url-field {
     flex: 1;
     min-width: 0;
-    border-bottom: 0;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
   }
 
   .install .button-primary {
