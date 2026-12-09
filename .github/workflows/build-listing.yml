@@ -66,6 +66,9 @@ jobs:
         run: ${{ env.pathToCi }}/build.cmd BuildRepoListing --root ${{ env.pathToCi }} --list-publish-directory $GITHUB_WORKSPACE/${{ env.listPublishDirectory }} --current-package-name ${{ vars.PACKAGE_NAME }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The builder compiles net6.0 and net8.0 into one bin folder in parallel, so the
+          # net6.0 apphost sometimes wins; the runner only has .NET 8+, so let it roll forward.
+          DOTNET_ROLL_FORWARD: Major
 
       # Prepare for GitHub Pages deployment
       - name: Setup Pages
