@@ -111,6 +111,15 @@ svg.fill {
   height: auto;
 }
 
+/* Cancels the top bar's bottom padding so the character rests on its border. */
+.character {
+  width: 20rem;
+  min-width: 0;
+  height: auto;
+  margin: 0 0 -0.625rem auto;
+  pointer-events: none;
+}
+
 .install {
   display: flex;
   flex-direction: column;
@@ -121,6 +130,25 @@ svg.fill {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+@media (max-width: 639px) {
+  .brand {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1.25rem;
+    justify-items: end;
+  }
+
+  .brand h1 {
+    grid-row: span 2;
+  }
+
+  .character {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(100%, 11rem);
+  }
 }
 
 @media (min-width: 640px) {

@@ -21,6 +21,7 @@
           <img src="logo.png" alt="{{ listingInfo.Name | html.escape }}" width="634" height="599">
         </a>
       </h1>
+      <img src="character.webp" alt="" class="character" width="800" height="383">
       <nav class="socials" aria-label="Links">
         {{~ if listingInfo.InfoLink.Url ~}}
         <a href="{{ listingInfo.InfoLink.Url | html.escape }}" target="_blank" rel="noreferrer" class="social" aria-label="GitHub" data-tooltip="GitHub">
